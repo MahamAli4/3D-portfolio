@@ -1,12 +1,27 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 
-import ParticlesContainer from "../components/ParticlesContainer";
 import ProjectsBtn from "../components/ProjectsBtn";
 import Avatar from "../components/Avatar";
 
 import { fadeIn } from "../variants";
 
+const roles = [
+  "MERN Stack Developer",
+  "Python & Django Developer",
+  "Arabic Language Teacher",
+];
+
 const Home = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % roles.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="bg-primary/60 h-full">
       {/* text */}
@@ -20,8 +35,21 @@ const Home = () => {
             exit="hidden"
             className="h1"
           >
-            Transforming Ideas <br /> Into{" "}
-            <span className="text-accent">Digital Reality</span>
+            MAHAM ALI <br />
+            <div className="h-[40px] md:h-[60px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roles[index]}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.5 }}
+                  className="text-accent block text-[26px] md:text-[53px] leading-tight"
+                >
+                  {roles[index]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
           </motion.h1>
 
           {/* subtitle */}
@@ -32,10 +60,10 @@ const Home = () => {
             exit="hidden"
             className="max-w-sm xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-16"
           >
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate,
-            exercitationem harum, quia nulla temporibus deleniti libero veniam
-            vero beatae numquam ducimus illum ab similique ipsam tempore fugit
-            quod laudantium debitis.
+            Passionate and detail-oriented MERN Stack & Full Stack Developer with
+            hands-on experience in building scalable web applications using
+            modern technologies. Eager to contribute technical and teaching-based
+            communication skills in a professional environment.
           </motion.p>
 
           {/* btn */}
@@ -62,9 +90,6 @@ const Home = () => {
           aria-hidden
         />
 
-        {/* particles */}
-        <ParticlesContainer />
-
         {/* avatar */}
         <motion.div
           variants={fadeIn("up", 0.5)}
@@ -72,7 +97,7 @@ const Home = () => {
           animate="show"
           exit="hidden"
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="w-full h-full max-w-[737px] max-h-[678px] absolute -bottom-32 lg:bottom-0 lg:right-[8%]"
+          className="w-full h-full max-w-[850px] max-h-[780px] absolute bottom-0 lg:right-0"
         >
           <Avatar />
         </motion.div>

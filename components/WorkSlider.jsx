@@ -13,48 +13,24 @@ const workSlides = {
     {
       images: [
         {
-          title: "title",
+          title: "Student Management System",
           path: "/thumb1.jpg",
-          link: "http://example.com",
+          link: "https://github.com/MahamAli4",
         },
         {
-          title: "title",
+          title: "Visitor Management System",
           path: "/thumb2.jpg",
-          link: "http://example.com",
+          link: "https://github.com/MahamAli4",
         },
         {
-          title: "title",
+          title: "Python Django Projects",
           path: "/thumb3.jpg",
-          link: "http://example.com",
+          link: "https://github.com/MahamAli4",
         },
         {
-          title: "title",
+          title: "MERN Stack Projects",
           path: "/thumb4.jpg",
-          link: "http://example.com",
-        },
-      ],
-    },
-    {
-      images: [
-        {
-          title: "title",
-          path: "/thumb4.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb1.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb2.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb3.jpg",
-          link: "http://example.com",
+          link: "https://github.com/MahamAli4",
         },
       ],
     },

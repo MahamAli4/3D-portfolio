@@ -1,32 +1,36 @@
 import { motion } from "framer-motion";
 import { BsArrowRight } from "react-icons/bs";
-
+import emailjs from "@emailjs/browser";
 import { fadeIn } from "../../variants";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 const Contact = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const formRef = useRef();
 
   const handleSubmit = (event) => {
     event.preventDefault();
     setIsLoading(true);
 
-    const myForm = event.target;
-    const formData = new FormData(myForm);
+    // EmailJS configuration
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-    fetch("/__forms.html", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString(),
-    })
-      .then((res) => {
-        if (res.status === 200) {
-          alert("Thank you. I will get back to you ASAP.");
-        } else {
-          console.log(res);
+    // Send email using EmailJS
+    emailjs
+      .sendForm(serviceId, templateId, formRef.current, publicKey)
+      .then(
+        (result) => {
+          console.log("Email sent successfully:", result.text);
+          alert("Thank you! Your message has been sent successfully. I will get back to you ASAP.");
+          formRef.current.reset(); // Reset form after successful submission
+        },
+        (error) => {
+          console.error("Email send failed:", error.text);
+          alert("Oops! Something went wrong. Please try again or contact me directly at mahamalifa@gmail.com");
         }
-      })
-      .catch((error) => console.log(error))
+      )
       .finally(() => setIsLoading(false));
   };
 
@@ -48,6 +52,7 @@ const Contact = () => {
 
           {/* form */}
           <motion.form
+            ref={formRef}
             variants={fadeIn("up", 0.4)}
             initial="hidden"
             animate="show"
@@ -56,15 +61,12 @@ const Contact = () => {
             onSubmit={handleSubmit}
             autoComplete="off"
             autoCapitalize="off"
-            name="contact"
           >
             {/* input group */}
             <div className="flex gap-x-6 w-full">
-              <input type="hidden" name="form-name" value="contact" />
-
               <input
                 type="text"
-                name="name"
+                name="user_name"
                 placeholder="Name"
                 className="input"
                 disabled={isLoading}
@@ -74,7 +76,7 @@ const Contact = () => {
               />
               <input
                 type="email"
-                name="email"
+                name="user_email"
                 placeholder="E-mail"
                 className="input"
                 disabled={isLoading}
@@ -109,7 +111,7 @@ const Contact = () => {
               aria-disabled={isLoading}
             >
               <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
-                Let's talk
+                {isLoading ? "Sending..." : "Let's talk"}
               </span>
 
               <BsArrowRight

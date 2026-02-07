@@ -10,24 +10,38 @@ import "swiper/css/pagination";
 const testimonialData = [
   {
     image: "/t-avt-1.png",
-    name: "Anne Smith",
-    position: "Customer",
+    name: "Ahmed Hassan",
+    position: "CEO, TechVision Solutions",
     message:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!",
+      "Maham's expertise in full-stack development is exceptional. She delivered our MERN stack application ahead of schedule with clean, maintainable code. Her attention to detail and problem-solving skills are outstanding!",
   },
   {
     image: "/t-avt-2.png",
-    name: "Jane Doe",
-    position: "Customer",
+    name: "Fatima Zahra",
+    position: "Founder, Digital Oasis",
     message:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!",
+      "Working with Maham on our web platform was a fantastic experience. Her knowledge of React and Next.js helped us create a blazing-fast, SEO-optimized website. Highly recommended for any modern web project!",
   },
   {
     image: "/t-avt-3.png",
-    name: "Jhon Doe",
-    position: "Customer",
+    name: "Ibrahim Malik",
+    position: "Product Manager, CloudSync",
     message:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!",
+      "Maham's backend development skills with Node.js and Django are top-notch. She built a robust API system that handles thousands of requests seamlessly. Her communication throughout the project was excellent.",
+  },
+  {
+    image: "/t-avt-1.png",
+    name: "Zainab Ali",
+    position: "Marketing Director, BrandHub",
+    message:
+      "Maham created stunning graphic designs for our social media campaigns. Her creativity and understanding of visual aesthetics helped us increase engagement by 40%. She's a true design professional!",
+  },
+  {
+    image: "/t-avt-2.png",
+    name: "Omar Farooq",
+    position: "CTO, DataFlow Systems",
+    message:
+      "Exceptional database architecture and implementation! Maham set up our PostgreSQL and MongoDB databases with perfect optimization. Her expertise in both SQL and NoSQL databases is impressive.",
   },
 ];
 
